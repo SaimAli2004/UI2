@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-PK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Noore</title>
+<meta name="description" content="Noore product detail — fabric, sizes and price. Women's and girls' clothing only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body data-page="shop.html">
+
+<div id="site-header"></div>
+
+<main>
+
+  <div class="page-hero" style="padding-bottom:1.6rem">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span id="pdCrumb" style="color:var(--ink-3)">Product</span></div>
+    </div>
+  </div>
+
+  <section style="padding-top:clamp(2rem,4vw,3rem)">
+    <div class="wrap">
+      <div class="pd" id="pdWrap">
+        <div class="pd-media"><img id="pdImg" src="images/p1.webp" alt=""></div>
+        <div class="pd-info">
+          <div class="fabric" id="pdFabric">Lawn · 3-Piece</div>
+          <h1 id="pdName">Product</h1>
+          <div class="pd-price" id="pdPrice">Rs 0</div>
+          <p id="pdDesc"></p>
+
+          <ul class="spec">
+            <li><b>Shirt</b><span id="pdShirt">—</span></li>
+            <li><b>Dupatta</b><span id="pdDupatta">—</span></li>
+            <li><b>Trouser</b><span id="pdTrouser">—</span></li>
+            <li><b>Delivery</b><span>3–5 days, across Pakistan</span></li>
+          </ul>
+
+          <div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.6rem">Select size</div>
+          <div class="sizes" id="pdSizes">
+            <button class="size" type="button">XS</button>
+            <button class="size" type="button">S</button>
+            <button class="size on" type="button">M</button>
+            <button class="size" type="button">L</button>
+            <button class="size" type="button">XL</button>
+            <button class="size" type="button">XXL</button>
+          </div>
+
+          <div class="pd-actions">
+            <button class="btn btn-solid" id="pdBag" type="button">Add to Bag</button>
+            <a class="btn btn-outline" href="contact.html">Ask on WhatsApp</a>
+          </div>
+          <p class="pd-note">This is a demo page — no order is placed and the bag is not saved. To order for real, message us on WhatsApp. Cash on delivery across Pakistan.</p>
+        </div>
+      </div>
+
+      <div class="pd-more">
+        <div class="sec-head">
+          <h2>You may also <em>like</em></h2>
+          <a href="shop.html" class="link-arrow">View All</a>
+        </div>
+        <div class="products" id="pdMore"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get('id');
+  var p = NOORE_PRODUCTS.filter(function (x) { return x.id === id; })[0] || NOORE_PRODUCTS[0];
+  var fmt = window.Noore.fmt;
+
+  document.title = p.name + ' — Noore';
+  document.getElementById('pdCrumb').textContent = p.name;
+  document.getElementById('pdImg').src = p.img;
+  document.getElementById('pdImg').alt = p.name + ' — ' + p.fabric;
+  document.getElementById('pdFabric').textContent = p.fabric;
+  document.getElementById('pdName').textContent = p.name;
+  document.getElementById('pdPrice').innerHTML =
+    (p.old ? '<s>' + fmt(p.old) + '</s>' : '') +
+    '<span class="' + (p.old ? 'now' : '') + '">' + fmt(p.price) + '</span>';
+  document.getElementById('pdDesc').textContent = p.desc;
+  document.getElementById('pdShirt').textContent = p.shirt;
+  document.getElementById('pdDupatta').textContent = p.dupatta;
+  document.getElementById('pdTrouser').textContent = p.trouser;
+
+  document.getElementById('pdSizes').addEventListener('click', function (e) {
+    var b = e.target.closest('.size');
+    if (!b) return;
+    Array.prototype.forEach.call(this.children, function (c) { c.classList.remove('on'); });
+    b.classList.add('on');
+  });
+
+  document.getElementById('pdBag').addEventListener('click', function () {
+    var size = document.querySelector('#pdSizes .size.on');
+    window.Noore.toast(p.name + ' (' + (size ? size.textContent : 'M') + ') — demo page, bag is not saved');
+  });
+
+  var more = NOORE_PRODUCTS.filter(function (x) { return x.id !== p.id; }).slice(0, 4);
+  document.getElementById('pdMore').innerHTML = more.map(window.Noore.cardHTML).join('');
+})();
+</script>
+</body>
+</html>
